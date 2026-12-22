@@ -21,6 +21,15 @@ export function cachedMonthlyCost(
   hitRate = 0.9,
 ) {
   const repeated = inputTokens * repeatedShare;
+  if (repeated < 1024) {
+    return monthlyCost(
+      requests,
+      inputTokens,
+      outputTokens,
+      price.input,
+      price.output,
+    );
+  }
   const fresh = inputTokens - repeated;
   const repeatedPrice =
     hitRate * price.cachedInput + (1 - hitRate) * price.cacheWrite;

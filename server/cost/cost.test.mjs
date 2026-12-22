@@ -7,11 +7,14 @@ test("calculates monthly cost", () => {
 });
 const price = { input: 2, cachedInput: 0.1, cacheWrite: 2.5, output: 10 };
 
-test("caching lowers the cost of a repeated prefix", () => {
-  const cost = cachedMonthlyCost(40000, 2000, 300, 0.5, price);
-  assert.ok(Math.abs(cost - 213.6) < 0.001);
-});
-
 test("no repeated prefix means no caching change", () => {
   assert.equal(cachedMonthlyCost(40000, 2000, 300, 0, price), 280);
+});
+test("caching lowers the cost of a repeated prefix", () => {
+  const cost = cachedMonthlyCost(40000, 4000, 300, 0.5, price);
+  assert.ok(Math.abs(cost - 307.2) < 0.001);
+});
+
+test("a prefix under 1,024 tokens is not cached", () => {
+  assert.equal(cachedMonthlyCost(40000, 2000, 300, 0.5, price), 280);
 });
