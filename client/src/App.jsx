@@ -1,122 +1,518 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// import { useEffect, useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+// const KEY = "workload";
+// const DEFAULTS = {
+//   model: "gpt-6.3-astra",
+//   requests: 40000,
+//   inputTokens: 4000,
+//   outputTokens: 300,
+//   repeatedShare: 50,
+//   batchShare: 0,
+//   task: "chat",
+//   quality: "good",
+// };
+// const NUMBERS = [
+//   ["requests", "Requests per month"],
+//   ["inputTokens", "Average input tokens per request"],
+//   ["outputTokens", "Average output tokens per request"],
+//   ["repeatedShare", "Repeated part of the input (%)", 100],
+//   ["batchShare", "Requests that can wait 24 hours (%)", 100],
+// ];
+// const SELECTS = [
+//   [
+//     "model",
+//     "Current model",
+//     [
+//       ["gpt-6.3-astra", "GPT-6.3 Astra"],
+//       ["gpt-6.2-sol", "GPT-6.2 Sol"],
+//       ["gpt-6-luna", "GPT-6 Luna"],
+//     ],
+//   ],
+//   [
+//     "task",
+//     "Task",
+//     [
+//       ["chat", "Chat"],
+//       ["classification", "Classification or extraction"],
+//       ["summarisation", "Summarisation"],
+//       ["code", "Code generation"],
+//       ["rag", "RAG or Q&A"],
+//       ["agentic", "Agentic or multi-step"],
+//     ],
+//   ],
+//   [
+//     "quality",
+//     "Quality needed",
+//     [
+//       ["frontier", "Must stay frontier"],
+//       ["good", "Good enough is fine"],
+//       ["cheapest", "Cheapest that works"],
+//     ],
+//   ],
+// ];
+// const money = (n) =>
+//   "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+// const field = "mt-1 w-full rounded border border-slate-400 bg-white p-2";
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+// function loadForm() {
+//   try {
+//     return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
+//   } catch {
+//     return DEFAULTS;
+//   }
+// }
 
-      <div className="ticks"></div>
+// export default function App() {
+//   const [form, setForm] = useState(loadForm);
+//   const [result, setResult] = useState(null);
+//   const [error, setError] = useState("");
+//   const [loading, setLoading] = useState(false);
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+//   useEffect(() => {
+//     try {
+//       localStorage.setItem(KEY, JSON.stringify(form));
+//     } catch {
+//       // Storage can be blocked; the form still works
+//     }
+//   }, [form]);
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+//   function change(e) {
+//     setForm({ ...form, [e.target.name]: e.target.value });
+//     setResult(null); // old results no longer match the form
+//   }
+
+//   async function submit(e) {
+//     e.preventDefault();
+//     setError("");
+//     setLoading(true);
+//     const body = { ...form };
+//     for (const [name] of NUMBERS) body[name] = Number(form[name]);
+//     body.repeatedShare /= 100;
+//     body.batchShare /= 100;
+
+//     try {
+//       const res = await fetch("/api/recommend", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(body),
+//       });
+//       const data = await res.json();
+//       if (!res.ok) throw new Error(data.error);
+//       setResult(data);
+//     } catch {
+//       setError(
+//         "Could not calculate. Check your numbers and that the server is running.",
+//       );
+//     } finally {
+//       setLoading(false);
+//     }
+//   }
+
+//   const saving = result ? result.current - result.optimised : 0;
+//   const levers = result
+//     ? [
+//         ["Model downgrade", result.downgradeSaving],
+//         ["Routing", result.routingSaving],
+//         ["Caching", result.cachingSaving],
+//         ["Batch", result.batchSaving],
+//       ]
+//     : [];
+//   const biggest = Math.max(1, ...levers.map(([, value]) => value));
+
+//   return (
+//     <main className="mx-auto max-w-4xl p-4 text-slate-900 md:p-8">
+//       <h1 className="text-3xl font-bold">Find what your LLM bill could be</h1>
+
+//       <div className="mt-6 grid gap-8 md:grid-cols-2">
+//         <form onSubmit={submit} className="space-y-4">
+//           {SELECTS.map(([name, label, options]) => (
+//             <label key={name} className="block">
+//               {label}
+//               <select
+//                 name={name}
+//                 value={form[name]}
+//                 onChange={change}
+//                 className={field}
+//               >
+//                 {options.map(([value, text]) => (
+//                   <option key={value} value={value}>
+//                     {text}
+//                   </option>
+//                 ))}
+//               </select>
+//             </label>
+//           ))}
+//           {NUMBERS.map(([name, label, max]) => (
+//             <label key={name} className="block">
+//               {label}
+//               <input
+//                 type="number"
+//                 name={name}
+//                 min="0"
+//                 max={max}
+//                 required
+//                 value={form[name]}
+//                 onChange={change}
+//                 className={field}
+//               />
+//             </label>
+//           ))}
+//           <button
+//             disabled={loading}
+//             className="w-full rounded bg-emerald-800 p-3 font-semibold text-white disabled:opacity-60"
+//           >
+//             {loading ? "Calculating..." : "Calculate savings"}
+//           </button>
+//         </form>
+
+//         <section aria-live="polite">
+//           {error && <p className="text-red-700">{error}</p>}
+//           {!result && !error && <p>Enter your workload to see your savings.</p>}
+//           {result && (
+//             <>
+//               <p>
+//                 Current monthly spend: <strong>{money(result.current)}</strong>
+//               </p>
+//               <p>
+//                 Optimised monthly spend:{" "}
+//                 <strong>{money(result.optimised)}</strong>
+//               </p>
+//               <p className="mt-4 text-4xl font-bold text-emerald-800">
+//                 {money(saving * 12)}
+//               </p>
+//               <p>saved per year</p>
+//               <p className="mt-4">
+//                 Recommended model: <strong>{result.model}</strong>
+//               </p>
+//               <dl className="mt-4 space-y-3">
+//                 {levers.map(([label, value]) => (
+//                   <div key={label}>
+//                     <div className="flex justify-between">
+//                       <dt>{label}</dt>
+//                       <dd>{money(value)} per month</dd>
+//                     </div>
+//                     <div
+//                       aria-hidden="true"
+//                       className="h-3 rounded bg-emerald-700"
+//                       style={{
+//                         width: `${(Math.max(0, value) / biggest) * 100}%`,
+//                       }}
+//                     />
+//                   </div>
+//                 ))}
+//               </dl>
+
+//               {saving > 1000 && (
+//                 <div className="mt-4 rounded bg-emerald-900 p-4 text-white">
+//                   <p className="text-xl font-bold">
+//                     Meterline can help you save more
+//                   </p>
+//                   <p>Talk to us about committed capacity for this workload.</p>
+//                 </div>
+//               )}
+//               {saving < 50 && (
+//                 <p className="mt-4 border-l-4 border-slate-500 pl-3">
+//                   Your setup is already efficient. There is little to save right
+//                   now.
+//                 </p>
+//               )}
+//               <p className="mt-4">
+//                 With Meterline’s assumed 20% discount:{" "}
+//                 {money(result.withMeterline)} per month.
+//               </p>
+//             </>
+//           )}
+//         </section>
+//       </div>
+//     </main>
+//   );
+// }
+import { useEffect, useState } from "react";
+
+const KEY = "workload";
+const DEFAULTS = {
+  model: "gpt-6.3-astra",
+  requests: 40000,
+  inputTokens: 4000,
+  outputTokens: 300,
+  repeatedShare: 50,
+  batchShare: 0,
+  task: "chat",
+  quality: "good",
+};
+const SELECTS = [
+  [
+    "model",
+    "Current model",
+    [
+      ["gpt-6.3-astra", "GPT-6.3 Astra"],
+      ["gpt-6.2-sol", "GPT-6.2 Sol"],
+      ["gpt-6-luna", "GPT-6 Luna"],
+    ],
+  ],
+  [
+    "task",
+    "Task",
+    [
+      ["chat", "Chat"],
+      ["classification", "Classification or extraction"],
+      ["summarisation", "Summarisation"],
+      ["code", "Code generation"],
+      ["rag", "RAG or Q&A"],
+      ["agentic", "Agentic or multi-step"],
+    ],
+  ],
+  [
+    "quality",
+    "Quality needed",
+    [
+      ["frontier", "Must stay frontier"],
+      ["good", "Good enough is fine"],
+      ["cheapest", "Cheapest that works"],
+    ],
+  ],
+];
+const NUMBERS = [
+  ["requests", "Requests per month"],
+  ["inputTokens", "Input tokens per request"],
+  ["outputTokens", "Output tokens per request"],
+  ["repeatedShare", "Repeated input (%)", 100],
+  ["batchShare", "Can wait 24 hours (%)", 100],
+];
+
+const money = (n) =>
+  "$" + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+const field =
+  "mt-1 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-base focus:outline-2 focus:outline-emerald-700";
+
+function loadForm() {
+  try {
+    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY)) };
+  } catch {
+    return DEFAULTS;
+  }
 }
 
-export default App
+function Bar({ label, value, max, color }) {
+  return (
+    <div>
+      <div className="flex justify-between gap-4 text-sm">
+        <span>{label}</span>
+        <span className="font-semibold tabular-nums">{money(value)}</span>
+      </div>
+      <div aria-hidden="true" className="mt-1 h-2 rounded-full bg-slate-200">
+        <div
+          className={`h-2 rounded-full ${color}`}
+          style={{ width: `${(Math.max(0, value) / (max || 1)) * 100}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function Results({ result, currentModel }) {
+  const saving = result.current - result.optimised;
+  const levers = [
+    ["1. Model downgrade", result.downgradeSaving],
+    ["2. Routing", result.routingSaving],
+    ["3. Caching", result.cachingSaving],
+    ["4. Batch", result.batchSaving],
+  ];
+  const biggest = Math.max(...levers.map(([, value]) => value));
+
+  return (
+    <div className="space-y-5">
+      <div className="rounded-xl bg-emerald-900 p-6 text-white">
+        <p>You could save</p>
+        <p className="text-3xl font-bold tabular-nums break-words sm:text-5xl">
+          {money(saving * 12)}
+        </p>
+        <p>per year, or {money(saving)} per month</p>
+      </div>
+
+      <div className="space-y-3 rounded-xl bg-white p-5">
+        <h2 className="text-lg font-bold">Monthly spend</h2>
+        <Bar
+          label="Today"
+          value={result.current}
+          max={result.current}
+          color="bg-slate-600"
+        />
+        <Bar
+          label="Optimised"
+          value={result.optimised}
+          max={result.current}
+          color="bg-emerald-700"
+        />
+      </div>
+
+      <div className="rounded-xl bg-white p-5">
+        <h2 className="text-lg font-bold">Recommended model: {result.model}</h2>
+        <p className="mt-1 text-slate-700">
+          {result.model === currentModel
+            ? "Your current model is already the cheapest choice that meets your quality need."
+            : "This is the cheapest model that meets the quality tier for your task."}
+        </p>
+      </div>
+
+      <div className="space-y-3 rounded-xl bg-white p-5">
+        <h2 className="text-lg font-bold">Where the savings come from</h2>
+        {levers.map(([label, value]) => (
+          <Bar
+            key={label}
+            label={label}
+            value={value}
+            max={biggest}
+            color="bg-emerald-700"
+          />
+        ))}
+      </div>
+
+      {saving > 1000 && (
+        <div className="rounded-xl bg-slate-900 p-5 text-white">
+          <h2 className="text-xl font-bold">
+            Meterline can help you save more
+          </h2>
+          <p>
+            With an assumed 20% discount, you would pay{" "}
+            {money(result.withMeterline)} per month.
+          </p>
+        </div>
+      )}
+      {saving < 50 && (
+        <p className="rounded-xl border border-slate-400 p-4">
+          Your setup is already efficient. There is little to save right now.
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function App() {
+  const [form, setForm] = useState(loadForm);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(form));
+    } catch {
+      // Storage can be blocked; the form still works
+    }
+  }, [form]);
+
+  function change(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setResult(null);
+    setError("");
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    const body = { ...form };
+    for (const [name] of NUMBERS) body[name] = Number(form[name]);
+    body.repeatedShare /= 100;
+    body.batchShare /= 100;
+
+    try {
+      const res = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      setResult(await res.json());
+    } catch {
+      setError(
+        "Could not calculate. Check your numbers and that the server is running.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-100 text-slate-900">
+      <header className="bg-slate-900 px-4 py-10 text-white">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="text-3xl font-bold md:text-4xl">
+            Find what your LLM bill could be
+          </h1>
+          <p className="mt-2 text-slate-300">
+            Describe your workload and see where you can spend less. No login
+            needed.
+          </p>
+        </div>
+      </header>
+
+      <main className="mx-auto grid max-w-5xl items-start gap-6 p-4 md:grid-cols-2 md:py-8">
+        <form
+          onSubmit={submit}
+          className="min-w-0 space-y-4 rounded-xl bg-white p-5"
+        >
+          <h2 className="text-lg font-bold">Your workload</h2>
+          {SELECTS.map(([name, label, options]) => (
+            <label key={name} className="block text-sm font-medium">
+              {label}
+              <select
+                name={name}
+                value={form[name]}
+                onChange={change}
+                disabled={loading}
+                className={field}
+              >
+                {options.map(([value, text]) => (
+                  <option key={value} value={value}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {NUMBERS.map(([name, label, max]) => (
+              <label
+                key={name}
+                className="flex flex-col justify-end text-sm font-medium"
+              >
+                {label}
+                <input
+                  type="number"
+                  name={name}
+                  min="0"
+                  max={max}
+                  required
+                  disabled={loading}
+                  value={form[name]}
+                  onChange={change}
+                  className={field}
+                />
+              </label>
+            ))}
+          </div>
+          <button
+            disabled={loading}
+            className="w-full rounded-md bg-emerald-800 py-3 font-semibold text-white hover:bg-emerald-900 disabled:opacity-60"
+          >
+            {loading ? "Calculating..." : "Calculate savings"}
+          </button>
+        </form>
+
+        <section aria-live="polite" className="min-w-0">
+          {error && (
+            <p className="rounded-xl bg-red-100 p-4 text-red-900">{error}</p>
+          )}
+          {!result && !error && (
+            <p className="rounded-xl border border-dashed border-slate-400 p-8 text-center">
+              Fill in your workload and select Calculate savings.
+            </p>
+          )}
+          {result && <Results result={result} currentModel={form.model} />}
+        </section>
+      </main>
+    </div>
+  );
+}
