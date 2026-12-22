@@ -5,6 +5,9 @@ const RANK = { small: 1, mid: 2, flagship: 3 };
 const REQUIRED = { frontier: 3, good: 2, cheapest: 1 };
 // Provisional judgment: these tasks need at least a mid-tier model
 const HARD_TASKS = ["code", "agentic"];
+const ROUTED_TASKS = ["chat", "rag", "agentic"];
+const EASY_SHARE = 0.3;
+const COMMITTED_DISCOUNT = 0.2;
 
 export function recommend(line) {
   const current = PRICES.find((p) => p.model === line.model);
@@ -41,14 +44,44 @@ export function recommend(line) {
     )
       best = p;
   }
+  const small = PRICES.find(
+    (p) => p.provider === best.provider && p.tier === "small",
+  );
+  // No routing if the user needs frontier quality or the model is already small
+  const canRoute =
+    ROUTED_TASKS.includes(line.task) &&
+    line.quality !== "frontier" &&
+    best.tier !== "small";
+  const share = canRoute ? EASY_SHARE : 0;
+  const mix = (a, b) => (1 - share) * a + share * b;
 
-  const result = calculate(best);
+  const main = calculate(best);
+  const easy = calculate(small);
+  const listAfterRouting = mix(listCost(best), listCost(small));
+  const cachingSaving = mix(main.cachingSaving, easy.cachingSaving);
+  const batchSaving = mix(main.batchSaving, easy.batchSaving);
+  const optimised = mix(main.optimised, easy.optimised);
+  const committedSaving = optimised * COMMITTED_DISCOUNT;
   return {
     model: best.model,
     current: listCost(current),
-    optimised: result.optimised,
+    optimised: mix(main.optimised, easy.optimised),
     downgradeSaving: listCost(current) - listCost(best),
-    cachingSaving: result.cachingSaving,
-    batchSaving: result.batchSaving,
+    routingSaving: listCost(best) - listAfterRouting,
+    cachingSaving,
+    batchSaving,
+    optimised,
+    committedSaving,
+    withMeterline: optimised - committedSaving,
   };
+
+  //   const result = calculate(best);
+  //   return {
+  //     model: best.model,
+  //     current: listCost(current),
+  //     optimised: result.optimised,
+  //     downgradeSaving: listCost(current) - listCost(best),
+  //     cachingSaving: result.cachingSaving,
+  //     batchSaving: result.batchSaving,
+  //   };
 }

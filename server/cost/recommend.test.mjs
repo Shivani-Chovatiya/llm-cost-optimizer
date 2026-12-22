@@ -24,3 +24,15 @@ test("keeps the flagship when frontier quality is required", () => {
   assert.equal(result.model, "gpt-6.3-astra");
   assert.equal(result.downgradeSaving, 0);
 });
+test("routing savings add up without double-counting", () => {
+  const r = recommend({ ...line, repeatedShare: 0.5, batchShare: 0.5 });
+  const total =
+    r.downgradeSaving + r.routingSaving + r.cachingSaving + r.batchSaving;
+
+  assert.ok(Math.abs(r.routingSaving - 125.4) < 0.001);
+  assert.ok(Math.abs(r.current - total - r.optimised) < 0.001);
+});
+test("Meterline discount applies after the other levers", () => {
+  const r = recommend({ ...line, repeatedShare: 0.5, batchShare: 0.5 });
+  assert.ok(Math.abs(r.withMeterline - r.optimised * 0.8) < 0.001);
+});

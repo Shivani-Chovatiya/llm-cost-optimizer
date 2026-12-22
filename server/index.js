@@ -19,7 +19,25 @@ app.get("/api/health", function (_req, res) {
     db: mongoose.connection.readyState === 1 ? "up" : "down",
   });
 });
+app.use(express.json({ limit: "20kb" }));
 
+app.post("/api/recommend", async function (req, res) {
+  const line = req.body || {};
+  const counts = [line.requests, line.inputTokens, line.outputTokens];
+  const shares = [line.repeatedShare, line.batchShare];
+  const valid =
+    counts.every((n) => Number.isFinite(n) && n >= 0) &&
+    shares.every((n) => Number.isFinite(n) && n >= 0 && n <= 1);
+
+  if (!valid) return res.status(400).json({ error: "Invalid numbers" });
+
+  try {
+    const { recommend } = await import("./cost/recommend.mjs");
+    res.json(recommend(line));
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
 connectDB(mongoUri)
   .then(function () {
     app.listen(port, function () {
