@@ -42,3 +42,37 @@ export function cachedMonthlyCost(
     1_000_000
   );
 }
+
+// Order: 1) caching, 2) batch.
+// Assumption: batch requests get the same cache hit rate as other requests.
+export function applyCachingAndBatch(
+  requests,
+  inputTokens,
+  outputTokens,
+  repeatedShare,
+  batchShare,
+  price,
+) {
+  const current = monthlyCost(
+    requests,
+    inputTokens,
+    outputTokens,
+    price.input,
+    price.output,
+  );
+  const afterCaching = cachedMonthlyCost(
+    requests,
+    inputTokens,
+    outputTokens,
+    repeatedShare,
+    price,
+  );
+  const optimised = afterCaching * (1 - batchShare * price.batchDiscount);
+
+  return {
+    current,
+    optimised,
+    cachingSaving: current - afterCaching,
+    batchSaving: afterCaching - optimised,
+  };
+}

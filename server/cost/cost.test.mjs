@@ -1,6 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cachedMonthlyCost, monthlyCost } from "./cost.mjs";
+import {
+  applyCachingAndBatch,
+  cachedMonthlyCost,
+  monthlyCost,
+} from "./cost.mjs";
 
 test("calculates monthly cost", () => {
   assert.equal(monthlyCost(40000, 2000, 300, 2, 8), 256);
@@ -17,4 +21,19 @@ test("caching lowers the cost of a repeated prefix", () => {
 
 test("a prefix under 1,024 tokens is not cached", () => {
   assert.equal(cachedMonthlyCost(40000, 2000, 300, 0.5, price), 280);
+});
+test("caching and batch savings are not double-counted", () => {
+  const result = applyCachingAndBatch(40000, 4000, 300, 0.5, 0.5, {
+    ...price,
+    batchDiscount: 0.5,
+  });
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 0.001);
+
+  close(result.current, 440);
+  close(result.cachingSaving, 132.8);
+  close(result.batchSaving, 76.8); // not 110, which ignores caching
+  close(
+    result.current - result.cachingSaving - result.batchSaving,
+    result.optimised,
+  );
 });
