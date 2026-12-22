@@ -10,3 +10,26 @@ export function monthlyCost(
     1_000_000
   );
 }
+// Assumption: 90% of requests find the repeated prefix in the cache.
+// The other 10% pay the cache write price for it.
+export function cachedMonthlyCost(
+  requests,
+  inputTokens,
+  outputTokens,
+  repeatedShare,
+  price,
+  hitRate = 0.9,
+) {
+  const repeated = inputTokens * repeatedShare;
+  const fresh = inputTokens - repeated;
+  const repeatedPrice =
+    hitRate * price.cachedInput + (1 - hitRate) * price.cacheWrite;
+
+  return (
+    (requests *
+      (repeated * repeatedPrice +
+        fresh * price.input +
+        outputTokens * price.output)) /
+    1_000_000
+  );
+}
