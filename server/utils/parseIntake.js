@@ -1,4 +1,11 @@
-const MODELS = ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna"];
+const MODELS = [
+  "gpt-6.3-astra",
+  "gpt-6.2-sol",
+  "gpt-6-luna",
+  "claude-fable-5-2",
+  "claude-sonnet-5-6",
+  "claude-haiku-5-5",
+];
 const TASKS = [
   "chat",
   "classification",

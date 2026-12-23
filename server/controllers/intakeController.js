@@ -5,7 +5,7 @@ const DAILY_LIMIT = 100;
 const FALLBACK = "AI is unavailable. Please fill in the form yourself.";
 const PROMPT = `Turn the user's description of their LLM usage into JSON:
 {"lines":[{"model","task","quality","requests","inputTokens","outputTokens","repeatedShare","batchShare","inferred"}]}
-model: gpt-6.3-astra, gpt-6.2-sol or gpt-6-luna (GPT-4-class means gpt-6.3-astra).
+model: gpt-6.3-astra, gpt-6.2-sol, gpt-6-luna, claude-fable-5-2, claude-sonnet-5-6 or claude-haiku-5-5 (GPT-4-class means gpt-6.3-astra).
 task: chat, classification, summarisation, code, rag or agentic.
 quality: frontier, good or cheapest.
 requests are per month, tokens are per request, shares are from 0 to 1.
