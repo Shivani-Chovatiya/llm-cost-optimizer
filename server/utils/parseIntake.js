@@ -5,6 +5,9 @@ const MODELS = [
   "claude-fable-5-2",
   "claude-sonnet-5-6",
   "claude-haiku-5-5",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-3.5-flash-lite",
 ];
 const TASKS = [
   "chat",

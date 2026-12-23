@@ -251,6 +251,9 @@ const SELECTS = [
       ["claude-fable-5-2", "Claude Fable 5.2"],
       ["claude-sonnet-5-6", "Claude Sonnet 5.6"],
       ["claude-haiku-5-5", "Claude Haiku 5.5"],
+      ["gemini-4-carbon", "Gemini 4 Carbon"],
+      ["gemini-4-hydrogen", "Gemini 4 Hydrogen"],
+      ["gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite"],
     ],
   ],
   [

@@ -15,7 +15,13 @@ const ANTHROPIC = {
   sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
   checkedOn: "2026-12-23",
 };
-
+const GOOGLE = {
+  provider: "Google",
+  batchDiscount: 0.5,
+  minCacheTokens: 4096,
+  sourceUrl: "https://aistudio.google.com/docs/pricing",
+  checkedOn: "2026-12-23",
+};
 export const PRICES = [
   // OpenAI: short-context prices, 30-minute cache write
   {
@@ -73,5 +79,32 @@ export const PRICES = [
     cachedInput: 0.01,
     cacheWrite: 0.125,
     output: 0.5,
+  },
+  {
+    ...GOOGLE,
+    model: "gemini-4-carbon",
+    tier: "flagship",
+    input: 4,
+    cachedInput: 0.2,
+    cacheWrite: 4,
+    output: 20,
+  },
+  {
+    ...GOOGLE,
+    model: "gemini-4-hydrogen",
+    tier: "mid",
+    input: 1.5,
+    cachedInput: 0.075,
+    cacheWrite: 1.5,
+    output: 7.5,
+  },
+  {
+    ...GOOGLE,
+    model: "gemini-3.5-flash-lite",
+    tier: "small",
+    input: 0.3,
+    cachedInput: 0.03,
+    cacheWrite: 0.3,
+    output: 2.5,
   },
 ];
