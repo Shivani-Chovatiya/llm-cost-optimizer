@@ -310,7 +310,7 @@ function Bar({ label, value, max, color }) {
   );
 }
 
-function Results({ result, currentModel }) {
+export function Results({ result, currentModel }) {
   const saving = result.current - result.optimised;
   const levers = [
     ["1. Model downgrade", result.downgradeSaving],
@@ -387,7 +387,91 @@ function Results({ result, currentModel }) {
     </div>
   );
 }
+function ShareButton({ form }) {
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
 
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked: the link can still be selected by hand
+    }
+  }
+  async function share() {
+    setBusy(true);
+    const body = { ...form };
+    for (const [name] of NUMBERS) body[name] = Number(form[name]);
+    body.repeatedShare /= 100;
+    body.batchShare /= 100;
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error();
+      const { id } = await res.json();
+      setMessage(`${window.location.origin}/r/${id}`);
+    } catch {
+      setMessage("Could not create the link. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-4">
+      <button
+        type="button"
+        onClick={share}
+        disabled={busy}
+        className="w-full rounded-md border border-emerald-800 py-3 font-semibold disabled:opacity-60"
+      >
+        {busy ? "Creating link..." : "Create share link"}
+      </button>
+      {/* <p className="mt-2 break-all" aria-live="polite">
+        {message}
+      </p> */}
+      <div className="mt-2 flex items-center gap-2" aria-live="polite">
+        <p className="min-w-0 break-all">{message}</p>
+        {message.startsWith("http") && (
+          <button
+            type="button"
+            onClick={copy}
+            aria-label={copied ? "Link copied" : "Copy link"}
+            title="Copy link"
+            className="shrink-0 rounded-md border border-slate-400 bg-white p-2 hover:bg-slate-100"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {copied ? (
+                <path d="M5 13l4 4L19 7" />
+              ) : (
+                <>
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                </>
+              )}
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
 export default function App() {
   const [form, setForm] = useState(loadForm);
   const [result, setResult] = useState(null);
@@ -511,6 +595,7 @@ export default function App() {
             </p>
           )}
           {result && <Results result={result} currentModel={form.model} />}
+          <ShareButton form={form} />
         </section>
       </main>
     </div>

@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/r/:id", "destination": "/index.html" },
     {
       "source": "/api/:path*",
       "destination": "https://llm-cost-optimizer-0ybz.onrender.com/api/:path*"
