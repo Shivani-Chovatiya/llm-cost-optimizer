@@ -21,7 +21,8 @@ export function cachedMonthlyCost(
   hitRate = 0.9,
 ) {
   const repeated = inputTokens * repeatedShare;
-  if (repeated < 1024) {
+  // if (repeated < 1024) {
+  if (repeated < (price.minCacheTokens ?? 1024)) {
     return monthlyCost(
       requests,
       inputTokens,
