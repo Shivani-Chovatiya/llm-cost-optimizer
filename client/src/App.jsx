@@ -254,6 +254,11 @@ const SELECTS = [
       ["gemini-4-carbon", "Gemini 4 Carbon"],
       ["gemini-4-hydrogen", "Gemini 4 Hydrogen"],
       ["gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite"],
+      ["mistral-large-4", "Mistral Large 4"],
+      ["mistral-5-flash", "Mistral 5 Flash"],
+      ["mistral-5-nano", "Mistral 5 Nano"],
+      ["deepseek-v4-pro", "DeepSeek V4 Pro"],
+      ["deepseek-flash", "DeepSeek Flash"],
     ],
   ],
   [

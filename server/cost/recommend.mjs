@@ -49,6 +49,7 @@ export function recommend(line) {
   );
   // No routing if the user needs frontier quality or the model is already small
   const canRoute =
+    small &&
     ROUTED_TASKS.includes(line.task) &&
     line.quality !== "frontier" &&
     best.tier !== "small";
@@ -56,8 +57,10 @@ export function recommend(line) {
   const mix = (a, b) => (1 - share) * a + share * b;
 
   const main = calculate(best);
-  const easy = calculate(small);
-  const listAfterRouting = mix(listCost(best), listCost(small));
+  const easy = small ? calculate(small) : main;
+  //  calculate(small);
+  const listAfterRouting = mix(listCost(best), listCost(small || best));
+  // const listAfterRouting = mix(listCost(best), listCost(small));
   const cachingSaving = mix(main.cachingSaving, easy.cachingSaving);
   const batchSaving = mix(main.batchSaving, easy.batchSaving);
   const optimised = mix(main.optimised, easy.optimised);

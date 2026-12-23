@@ -8,6 +8,11 @@ const MODELS = [
   "gemini-4-carbon",
   "gemini-4-hydrogen",
   "gemini-3.5-flash-lite",
+  "mistral-large-4",
+  "mistral-5-flash",
+  "mistral-5-nano",
+  "deepseek-v4-pro",
+  "deepseek-flash",
 ];
 const TASKS = [
   "chat",
