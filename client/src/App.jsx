@@ -359,6 +359,26 @@ export function Results({ result, currentModel }) {
       </div>
 
       <div className="space-y-3 rounded-xl bg-white p-5">
+        <div className="rounded-xl bg-white p-5">
+          <h2 className="text-lg font-bold">Top options for this workload</h2>
+          <p className="text-sm text-slate-700">
+            With caching and batch, before routing.
+          </p>
+          <ul className="mt-3 divide-y divide-slate-200">
+            {result.options?.map((o) => (
+              <li key={o.model} className="py-3">
+                <div className="flex flex-wrap justify-between gap-2 font-semibold">
+                  <span>{o.model}</span>
+                  <span>{money(o.monthly)} per month</span>
+                </div>
+                <p className="text-sm text-slate-700">
+                  {o.tier} tier, ${o.input} input and ${o.output} output per 1M
+                  tokens.
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
         <h2 className="text-lg font-bold">Where the savings come from</h2>
         {levers.map(([label, value]) => (
           <Bar

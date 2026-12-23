@@ -62,10 +62,20 @@ export function recommend(line) {
   const batchSaving = mix(main.batchSaving, easy.batchSaving);
   const optimised = mix(main.optimised, easy.optimised);
   const committedSaving = optimised * COMMITTED_DISCOUNT;
+  const options = PRICES.filter((p) => RANK[p.tier] >= minRank)
+    .map((p) => ({
+      model: p.model,
+      tier: p.tier,
+      input: p.input,
+      output: p.output,
+      monthly: calculate(p).optimised,
+    }))
+    .sort((a, b) => a.monthly - b.monthly)
+    .slice(0, 3);
   return {
     model: best.model,
     current: listCost(current),
-
+    options,
     downgradeSaving: listCost(current) - listCost(best),
     routingSaving: listCost(best) - listAfterRouting,
     cachingSaving,
