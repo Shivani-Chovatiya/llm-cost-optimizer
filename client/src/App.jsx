@@ -387,6 +387,70 @@ export function Results({ result, currentModel }) {
     </div>
   );
 }
+
+function LeadForm({ reportId }) {
+  const [status, setStatus] = useState("");
+
+  async function send(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    setStatus("Saving...");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, reportId }),
+      });
+      setStatus(
+        res.ok
+          ? "Saved. Thank you."
+          : "Could not save. Check your email and try again.",
+      );
+    } catch {
+      setStatus("Could not save. Try again.");
+    }
+  }
+
+  const input =
+    "mt-1 w-full rounded-md border border-slate-400 bg-white px-3 py-2";
+
+  return (
+    <form onSubmit={send} className="mt-4 space-y-3 rounded-xl bg-white p-5">
+      <h2 className="text-lg font-bold">Save this report</h2>
+      <label className="block">
+        Email
+        <input
+          name="email"
+          type="email"
+          required
+          maxLength="100"
+          className={input}
+        />
+      </label>
+      <label className="block">
+        Company (optional)
+        <input name="company" maxLength="100" className={input} />
+      </label>
+      <label className="block">
+        Role (optional)
+        <input name="role" maxLength="100" className={input} />
+      </label>
+      <label className="block">
+        Monthly LLM spend (optional)
+        <select name="spend" className={input}>
+          <option value="">Choose one</option>
+          <option>Under $500</option>
+          <option>$500 to $5,000</option>
+          <option>Over $5,000</option>
+        </select>
+      </label>
+      <button className="w-full rounded-md bg-emerald-800 py-3 font-semibold text-white">
+        Save report
+      </button>
+      <p aria-live="polite">{status}</p>
+    </form>
+  );
+}
 function ShareButton({ form }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -469,9 +533,13 @@ function ShareButton({ form }) {
           </button>
         )}
       </div>
+      {message.startsWith("http") && (
+        <LeadForm reportId={message.split("/r/")[1]} />
+      )}
     </div>
   );
 }
+
 export default function App() {
   const [form, setForm] = useState(loadForm);
   const [result, setResult] = useState(null);
