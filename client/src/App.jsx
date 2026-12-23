@@ -539,12 +539,101 @@ function ShareButton({ form }) {
     </div>
   );
 }
+function IntakeBox({ onFill }) {
+  const [text, setText] = useState("");
+  const [lines, setLines] = useState([]);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
 
+  function use(line) {
+    onFill(line);
+    setMessage(
+      "Form filled. Check the values marked “AI guess”, then calculate.",
+    );
+  }
+
+  async function read(e) {
+    e.preventDefault();
+    setBusy(true);
+    setLines([]);
+    setMessage("Reading...");
+    try {
+      const res = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      setLines(data.lines);
+      use(data.lines[0]);
+    } catch {
+      setMessage("AI is unavailable. Please fill in the form yourself.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form
+      onSubmit={read}
+      className="space-y-3 rounded-xl bg-white p-5 md:col-span-2"
+    >
+      <label className="block font-bold">
+        Describe your workload in your own words
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          required
+          maxLength="1000"
+          rows="3"
+          className={field}
+          placeholder="Support bot on GPT-4, 40k chats a month, long system prompt"
+        />
+      </label>
+      <button
+        disabled={busy}
+        className="rounded-md bg-slate-900 px-4 py-2 font-semibold text-white disabled:opacity-60"
+      >
+        Fill the form
+      </button>
+      <p aria-live="polite">{message}</p>
+      {lines.length > 1 &&
+        lines.map((line, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => use(line)}
+            className="mr-2 rounded-md border border-slate-400 px-3 py-1"
+          >
+            Use workload {i + 1}: {line.task}
+          </button>
+        ))}
+    </form>
+  );
+}
 export default function App() {
   const [form, setForm] = useState(loadForm);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [inferred, setInferred] = useState([]);
+
+  function fill({ inferred: guesses, ...line }) {
+    setForm({
+      ...line,
+      repeatedShare: line.repeatedShare * 100,
+      batchShare: line.batchShare * 100,
+    });
+    setInferred(guesses);
+    setResult(null);
+    setError("");
+  }
+
+  const mark = (name) =>
+    inferred.includes(name) && (
+      <span className="ml-1 rounded bg-amber-200 px-1 text-xs">AI guess</span>
+    );
 
   useEffect(() => {
     try {
@@ -556,6 +645,7 @@ export default function App() {
 
   function change(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setInferred(inferred.filter((name) => name !== e.target.name));
     setResult(null);
     setError("");
   }
@@ -601,6 +691,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto grid max-w-5xl items-start gap-6 p-4 md:grid-cols-2 md:py-8">
+        <IntakeBox onFill={fill} />
         <form
           onSubmit={submit}
           className="min-w-0 space-y-4 rounded-xl bg-white p-5"
@@ -608,7 +699,9 @@ export default function App() {
           <h2 className="text-lg font-bold">Your workload</h2>
           {SELECTS.map(([name, label, options]) => (
             <label key={name} className="block text-sm font-medium">
+              {/* {label} */}
               {label}
+              {mark(name)}
               <select
                 name={name}
                 value={form[name]}
@@ -630,7 +723,9 @@ export default function App() {
                 key={name}
                 className="flex flex-col justify-end text-sm font-medium"
               >
+                {/* {label} */}
                 {label}
+                {mark(name)}
                 <input
                   type="number"
                   name={name}
@@ -663,7 +758,7 @@ export default function App() {
             </p>
           )}
           {result && <Results result={result} currentModel={form.model} />}
-          <ShareButton form={form} />
+          {result && <ShareButton key={JSON.stringify(form)} form={form} />}
         </section>
       </main>
     </div>

@@ -22,5 +22,7 @@ router.post("/recommend", recommendLine);
 router.post("/reports", limiter, createReport);
 router.get("/reports/:id", getReport);
 router.post("/leads", limiter, createLead);
+const { intake } = require("../controllers/intakeController");
+router.post("/intake", limiter, intake);
 
 module.exports = router;
