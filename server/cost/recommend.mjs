@@ -65,7 +65,7 @@ export function recommend(line) {
   return {
     model: best.model,
     current: listCost(current),
-    optimised: mix(main.optimised, easy.optimised),
+
     downgradeSaving: listCost(current) - listCost(best),
     routingSaving: listCost(best) - listAfterRouting,
     cachingSaving,

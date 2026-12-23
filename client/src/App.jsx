@@ -548,7 +548,7 @@ function IntakeBox({ onFill }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  function use(line) {
+  function applyLine(line) {
     onFill(line);
     setMessage(
       "Form filled. Check the values marked “AI guess”, then calculate.",
@@ -569,7 +569,7 @@ function IntakeBox({ onFill }) {
       if (!res.ok) throw new Error();
       const data = await res.json();
       setLines(data.lines);
-      use(data.lines[0]);
+      applyLine(data.lines[0]);
     } catch {
       setMessage("AI is unavailable. Please fill in the form yourself.");
     } finally {
@@ -606,7 +606,7 @@ function IntakeBox({ onFill }) {
           <button
             key={i}
             type="button"
-            onClick={() => use(line)}
+            onClick={() => applyLine(line)}
             className="mr-2 rounded-md border border-slate-400 px-3 py-1"
           >
             Use workload {i + 1}: {line.task}
