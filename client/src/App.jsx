@@ -228,6 +228,7 @@
 //   );
 // }
 import { useEffect, useState } from "react";
+import WorkloadList from "./WorkloadList";
 
 const KEY = "workload";
 const DEFAULTS = {
@@ -793,6 +794,7 @@ export default function App() {
           )}
           {result && <Results result={result} currentModel={form.model} />}
           {result && <ShareButton key={JSON.stringify(form)} form={form} />}
+          {result && <WorkloadList form={form} result={result} />}
         </section>
       </main>
     </div>
