@@ -75,6 +75,10 @@ export function recommend(line) {
     }))
     .sort((a, b) => a.monthly - b.monthly)
     .slice(0, 3);
+  const reason =
+    best.model === current.model
+      ? `${current.model} is already the lowest-cost option allowed for your ${line.task} task.`
+      : `${best.model} (${best.tier} tier) is the lowest-cost option allowed for your ${line.task} task; test it on your own prompts first.`;
   return {
     model: best.model,
     current: listCost(current),
@@ -86,6 +90,7 @@ export function recommend(line) {
     optimised,
     committedSaving,
     withMeterline: optimised - committedSaving,
+    reason,
   };
 
   //   const result = calculate(best);

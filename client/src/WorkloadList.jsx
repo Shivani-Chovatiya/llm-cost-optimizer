@@ -51,6 +51,7 @@ export default function WorkloadList({ form, result }) {
               {item.form.task}: {money(item.result.current)} now, saves{" "}
               {money(item.result.current - item.result.optimised)} per month
             </p>
+            <p className="text-sm text-slate-700">{item.result.reason}</p>
             <button
               type="button"
               onClick={() => setItems(items.filter((i) => i.id !== item.id))}
