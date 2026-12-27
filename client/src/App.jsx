@@ -229,6 +229,7 @@
 // }
 import { useEffect, useState } from "react";
 import WorkloadList from "./WorkloadList";
+import EmailSignup from "./EmailSignup";
 
 const KEY = "workload";
 const DEFAULTS = {
@@ -412,12 +413,19 @@ export function Results({ result, currentModel }) {
             With an assumed 20% discount, you would pay{" "}
             {money(result.withMeterline)} per month.
           </p>
+          <EmailSignup interest="call" button="Request a call" />
         </div>
       )}
       {saving < 50 && (
-        <p className="rounded-xl border border-slate-400 p-4">
-          Your setup is already efficient. There is little to save right now.
-        </p>
+        <div className="rounded-xl border border-slate-400 p-4">
+          <p>
+            Your setup is already efficient. There is little to save right now.
+          </p>
+          <EmailSignup
+            interest="price-drop"
+            button="Tell me when prices drop"
+          />
+        </div>
       )}
     </div>
   );

@@ -7,6 +7,7 @@ const schema = new mongoose.Schema(
     company: String,
     role: String,
     spend: String,
+    interest: String,
   },
   { timestamps: true },
 );

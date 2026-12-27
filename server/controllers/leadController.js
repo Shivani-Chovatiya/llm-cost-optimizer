@@ -19,6 +19,7 @@ async function createLead(req, res) {
       company: text(b.company),
       role: text(b.role),
       spend: text(b.spend),
+      interest: text(b.interest),
     });
 
     // Only email links to reports that exist. A failed email keeps the lead.
