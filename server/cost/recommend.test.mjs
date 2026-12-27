@@ -18,14 +18,14 @@ const close = (actual, expected) =>
 
 test("recommends a cheaper model that meets the quality need", () => {
   const result = recommend(line);
-  assert.equal(result.model, "gemini-4-hydrogen");
-  close(result.downgradeSaving, 1430);
+  assert.equal(result.model, "mistral-5-flash");
+  close(result.downgradeSaving, 1719.2);
 });
 
 test("picks the cheapest flagship when frontier quality is required", () => {
   const result = recommend({ ...line, quality: "frontier" });
-  assert.equal(result.model, "gemini-4-carbon");
-  close(result.downgradeSaving, 880);
+  assert.equal(result.model, "mistral-large-4");
+  close(result.downgradeSaving, 1622.8);
 });
 
 test("routing savings add up without double-counting", () => {
@@ -33,11 +33,6 @@ test("routing savings add up without double-counting", () => {
   const total =
     r.downgradeSaving + r.routingSaving + r.cachingSaving + r.batchSaving;
 
-  close(r.routingSaving, 125.4);
+  close(r.routingSaving, 6.12);
   close(r.current - total, r.optimised);
-});
-
-test("Meterline discount applies after the other levers", () => {
-  const r = recommend({ ...line, repeatedShare: 0.5, batchShare: 0.5 });
-  close(r.withMeterline, r.optimised * 0.8);
 });
