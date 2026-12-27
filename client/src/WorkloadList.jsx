@@ -14,7 +14,31 @@ function load() {
 
 export default function WorkloadList({ form, result }) {
   const [items, setItems] = useState(load);
+  const [link, setLink] = useState("");
 
+  async function shareAll() {
+    setLink("Creating link...");
+    const lines = items.map(({ form: f }) => ({
+      ...f,
+      requests: Number(f.requests),
+      inputTokens: Number(f.inputTokens),
+      outputTokens: Number(f.outputTokens),
+      repeatedShare: Number(f.repeatedShare) / 100,
+      batchShare: Number(f.batchShare) / 100,
+    }));
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines }),
+      });
+      if (!res.ok) throw new Error();
+      const { id } = await res.json();
+      setLink(`${window.location.origin}/r/${id}`);
+    } catch {
+      setLink("Could not create the link. Try again.");
+    }
+  }
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(items));
@@ -68,6 +92,18 @@ export default function WorkloadList({ form, result }) {
           {money((current - optimised) * 12)} saved per year
         </p>
       )}
+      {items.length > 0 && (
+        <button
+          type="button"
+          onClick={shareAll}
+          className="mt-3 w-full rounded-md border border-emerald-800 py-3 font-semibold"
+        >
+          Share all lines
+        </button>
+      )}
+      <p className="mt-2 break-all" aria-live="polite">
+        {link}
+      </p>
     </div>
   );
 }
