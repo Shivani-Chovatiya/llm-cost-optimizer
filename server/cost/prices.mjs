@@ -41,7 +41,14 @@ const DEEPSEEK = {
   sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing",
   checkedOn: "2026-12-23",
 };
-
+// Batch is 0 until verified. minCacheTokens is an unverified placeholder.
+const GROQ = {
+  provider: "Groq",
+  batchDiscount: 0,
+  minCacheTokens: 4096,
+  sourceUrl: "https://console.groq.com/docs/models",
+  checkedOn: "2026-12-23",
+};
 export const PRICES = [
   // OpenAI: short-context prices, 30-minute cache write
   {
@@ -172,5 +179,32 @@ export const PRICES = [
     cachedInput: 0.006,
     cacheWrite: 0.3,
     output: 1.2,
+  },
+  {
+    ...GROQ,
+    model: "qwen/qwen3.8-27b",
+    tier: "flagship",
+    input: 0.8,
+    cachedInput: 0.8,
+    cacheWrite: 0.8,
+    output: 4,
+  },
+  {
+    ...GROQ,
+    model: "openai/gpt-oss-120b",
+    tier: "mid",
+    input: 0.33,
+    cachedInput: 0.17,
+    cacheWrite: 0.33,
+    output: 0.71,
+  },
+  {
+    ...GROQ,
+    model: "openai/gpt-oss-20b",
+    tier: "small",
+    input: 0.17,
+    cachedInput: 0.09,
+    cacheWrite: 0.17,
+    output: 0.36,
   },
 ];

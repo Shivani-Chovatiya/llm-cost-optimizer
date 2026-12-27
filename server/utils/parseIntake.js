@@ -13,6 +13,9 @@ const MODELS = [
   "mistral-5-nano",
   "deepseek-v4-pro",
   "deepseek-flash",
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
 ];
 const TASKS = [
   "chat",

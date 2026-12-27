@@ -259,6 +259,9 @@ const SELECTS = [
       ["mistral-5-nano", "Mistral 5 Nano"],
       ["deepseek-v4-pro", "DeepSeek V4 Pro"],
       ["deepseek-flash", "DeepSeek Flash"],
+      ["qwen/qwen3.8-27b", "Qwen 3.8 27B"],
+      ["openai/gpt-oss-120b", "GPT-OSS 120B"],
+      ["openai/gpt-oss-20b", "GPT-OSS 20B"],
     ],
   ],
   [

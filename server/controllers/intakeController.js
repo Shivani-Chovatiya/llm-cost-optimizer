@@ -5,7 +5,7 @@ const DAILY_LIMIT = 100;
 const FALLBACK = "AI is unavailable. Please fill in the form yourself.";
 const PROMPT = `Turn the user's description of their LLM usage into JSON:
 {"lines":[{"model","task","quality","requests","inputTokens","outputTokens","repeatedShare","batchShare","inferred"}]}
-model: gpt-6.3-astra, gpt-6.2-sol, gpt-6-luna, claude-fable-5-2, claude-sonnet-5-6, claude-haiku-5-5, "gemini-4-carbon", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "mistral-large-4", "mistral-5-flash", "mistral-5-nano", "deepseek-v4-pro", "deepseek-flash" (GPT-4-class means gpt-6.3-astra).
+model: gpt-6.3-astra, gpt-6.2-sol, gpt-6-luna, claude-fable-5-2, claude-sonnet-5-6, claude-haiku-5-5, "gemini-4-carbon", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "mistral-large-4", "mistral-5-flash", "mistral-5-nano", "deepseek-v4-pro", "deepseek-flash","qwen/qwen3.8-27b","openai/gpt-oss-120b","openai/gpt-oss-20b" (GPT-4-class means gpt-6.3-astra).
 task: chat, classification, summarisation, code, rag or agentic.
 quality: frontier, good or cheapest.
 requests are per month, tokens are per request, shares are from 0 to 1.
