@@ -47,3 +47,8 @@ cd client && npm install && npm run dev
 - The test email sender only delivers to the account owner's address.
 - The free Render server sleeps, so the first request can be slow.
 - Type-check covers the server only, in non-strict mode.
+
+## Lighthouse (mobile, 27 Dec 2026)
+
+Performance 90, Accessibility 100, Best Practices 100.
+![Lighthouse scores](screenshots/lighthouse.png)
